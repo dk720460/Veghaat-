@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>VegHaat</title>
+    <!-- Resource Hints for ultra-fast loading -->
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://i.ibb.co">
+    <link rel="preconnect" href="https://m.media-amazon.com">
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <link rel="dns-prefetch" href="https://i.ibb.co">
+    
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0C831F', 
+              secondary: '#F5F5F5', 
+              dark: '#2F2F2F', 
+              graytext: '#9B9B9B', 
+              'gray-50': '#F9F9F9', 
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            borderRadius: {
+              'xl': '18px',
+              '2xl': '24px',
+              '3xl': '32px',
+            },
+            boxShadow: {
+              'sm': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+              'card': '0 4px 12px rgba(0,0,0,0.05)', 
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.2s ease-out',
+              'slide-up': 'slideUp 0.2s ease-out',
+              'pop-in-up': 'popInUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'slide-text-up': 'slideTextUp 2.5s ease-in-out infinite',
+              'cart-pulse': 'cartPulse 0.2s ease-in-out',
+              'shimmer': 'shimmer 1.5s infinite linear',
+            },
+            keyframes: {
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              slideUp: { '0%': { transform: 'translateY(10px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+              popInUp: { '0%': { transform: 'translateY(40px) scale(0.95)', opacity: '0' }, '100%': { transform: 'translateY(0) scale(1)', opacity: '1' } },
+              slideTextUp: {
+                '0%': { transform: 'translateY(100%)', opacity: '0' },
+                '15%': { transform: 'translateY(0)', opacity: '1' },
+                '85%': { transform: 'translateY(0)', opacity: '1' },
+                '100%': { transform: 'translateY(-100%)', opacity: '0' },
+              },
+              cartPulse: { '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.1)' }, '100%': { transform: 'scale(1)' } },
+              shimmer: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' }
+              }
+            }
+          },
+        },
+      };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+          background: #FFFFFF;
+          min-height: 100vh;
+          font-family: 'Inter', sans-serif; 
+          -webkit-tap-highlight-color: transparent; 
+          color: #2F2F2F;
+          overflow-x: hidden;
+          scroll-behavior: smooth;
+          text-rendering: optimizeLegibility;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .flying-item {
+          position: fixed;
+          z-index: 100;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          object-fit: cover;
+          pointer-events: none;
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          opacity: 0.8;
+          will-change: transform, left, top;
+        }
+
+        .skeleton {
+          background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite linear;
+        }
+
+        img {
+          content-visibility: auto;
+          image-rendering: -webkit-optimize-contrast;
+          display: block;
+          overflow: hidden;
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+    "firebase/database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js",
+    "firebase/": "https://esm.sh/firebase@^12.7.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- HIDDEN RECAPTCHA FOR FIREBASE PHONE AUTH -->
+    <div id="recaptcha-container"></div>
+  </body>
+</html>
